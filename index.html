@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f3d4c">
+  <title>GymCare — Fitness Portal</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div id="authView" class="auth-shell" data-state="/login">
+    <main class="auth-side">
+      <section class="auth-form">
+        <div class="brand-wordmark auth-logo"><span class="brand-mark"><svg class="icon"><use href="#i-pulse"/></svg></span><span>GymCare</span></div>
+        <h1>Sign in</h1>
+        <form id="authForm" novalidate>
+          <div class="field"><label for="authEmail">Email</label><input id="authEmail" name="email" type="email" autocomplete="username" placeholder="you@example.com" required></div>
+          <div class="field"><label for="authPassword">Password</label><input id="authPassword" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required></div>
+          <div id="authMessage" class="auth-message" aria-live="polite"></div>
+          <button type="submit" class="btn btn-primary btn-block" id="authSubmit">Sign in</button>
+        </form>
+      </section>
+    </main>
+  </div>
+  <main id="trainerView" class="role-view hidden">
+    <aside class="trainer-sidebar" aria-label="Trainer navigation">
+      <div class="trainer-brand" aria-label="GymCare Trainer Space">
+        <span class="brand-mark"><svg class="icon"><use href="#i-pulse"/></svg></span>
+        <span>GymCare <small>TRAINER SPACE</small></span>
+      </div>
+      <nav class="trainer-nav">
+        <button class="trainer-nav-item active" type="button" data-trainer-page="overview" aria-current="page"><svg class="icon"><use href="#i-home"/></svg><span>Overview</span></button>
+        <button class="trainer-nav-item" type="button" data-trainer-page="schedule"><svg class="icon"><use href="#i-calendar"/></svg><span>Schedule</span></button>
+        <button class="trainer-nav-item" type="button" data-trainer-page="roster"><svg class="icon"><use href="#i-check"/></svg><span>Check-in Roster</span></button>
+        <button class="trainer-nav-item" type="button" data-trainer-page="notes"><svg class="icon"><use href="#i-card"/></svg><span>Coaching Notes</span><span class="trainer-nav-count" id="trainerNotesBadge">3</span></button>
+      </nav>
+      <div class="trainer-sidebar-footer">
+        <div class="trainer-profile">
+          <span class="trainer-avatar">MV</span>
+          <span><strong>Marcus Vance</strong><small>Head Strength Coach</small></span>
+        </div>
+        <button class="trainer-logout" type="button" data-trainer-logout>
+          <svg class="icon small" aria-hidden="true"><use href="#i-logout"/></svg><span>Log out</span>
+        </button>
+      </div>
+    </aside>
+    <div class="trainer-main">
+      <header class="trainer-topbar">
+        <div>
+          <p class="trainer-eyebrow" id="trainerTodayDate">TODAY</p>
+          <h1 id="trainerGreeting">Good morning, Marcus</h1>
+          <p class="trainer-subtitle">Here’s your coaching overview for today.</p>
+        </div>
+        <div class="trainer-top-actions">
+          <div class="trainer-date-toggle" role="group" aria-label="Select schedule day">
+            <button class="btn btn-outline active" type="button" data-trainer-date="today" aria-pressed="true">Today</button>
+            <button class="btn btn-outline" type="button" data-trainer-date="next" aria-pressed="false">Upcoming</button>
+          </div>
+          <button class="btn btn-primary" type="button" id="trainerAddNote"><svg class="icon small"><use href="#i-plus"/></svg><span>Add Session Note</span></button>
+        </div>
+      </header>
+      <section class="trainer-content">
+        <section class="trainer-page" data-trainer-panel="overview" id="trainerOverview" aria-labelledby="trainerOverviewTitle">
+          <div class="trainer-summary" aria-label="Trainer summary">
+            <article class="trainer-stat"><span>Classes Today</span><strong id="trainerClassCount">4</strong><i class="trainer-stat-icon">▦</i></article>
+            <article class="trainer-stat"><span>Booked Members</span><strong id="trainerBookedCount">48</strong><i class="trainer-stat-icon">♙</i></article>
+            <article class="trainer-stat"><span>Check-ins Confirmed</span><strong id="trainerCheckedInCount">36</strong><i class="trainer-stat-icon">✓</i></article>
+            <article class="trainer-stat"><span>Pending Form Checks</span><strong id="trainerPendingFormCount">5</strong><i class="trainer-stat-icon">↗</i></article>
+          </div>
+          <div class="trainer-overview-heading"><p class="trainer-eyebrow">YOUR WORKSPACE</p><h2 id="trainerOverviewTitle">Today at a glance</h2></div>
+          <div class="trainer-overview-cards">
+            <article class="trainer-panel trainer-overview-card">
+              <span class="trainer-overview-icon"><svg class="icon"><use href="#i-calendar"/></svg></span>
+              <div><p class="trainer-eyebrow">UP NEXT</p><h3>Schedule</h3><strong id="trainerOverviewScheduleCount">4 classes today</strong><p>Core &amp; Conditioning · 06:00 - 06:45 PM</p></div>
+              <button class="btn btn-outline" type="button" data-trainer-open-page="schedule">Open Page</button>
+            </article>
+            <article class="trainer-panel trainer-overview-card">
+              <span class="trainer-overview-icon"><svg class="icon"><use href="#i-check"/></svg></span>
+              <div><p class="trainer-eyebrow">LIVE ROSTER</p><h3>Check-in Roster</h3><strong id="trainerOverviewRosterCount">36 confirmed</strong><p id="trainerOverviewRosterClass">Core &amp; Conditioning selected</p></div>
+              <button class="btn btn-outline" type="button" data-trainer-open-page="roster">Open Page</button>
+            </article>
+            <article class="trainer-panel trainer-overview-card">
+              <span class="trainer-overview-icon"><svg class="icon"><use href="#i-card"/></svg></span>
+              <div><p class="trainer-eyebrow">COACHING</p><h3>Notes &amp; Form Checks</h3><strong id="trainerOverviewNoteCount">3 coaching notes</strong><p id="trainerOverviewFormCount">5 form checks need review</p></div>
+              <button class="btn btn-outline" type="button" data-trainer-open-page="notes">Open Page</button>
+            </article>
+          </div>
+        </section>
+        <section class="trainer-page" data-trainer-panel="schedule" id="trainerSchedule" aria-labelledby="trainerScheduleTitle" hidden>
+          <section class="trainer-panel trainer-schedule-panel">
+            <div class="trainer-panel-heading">
+              <div><p class="trainer-eyebrow">YOUR DAY</p><h2 id="trainerScheduleTitle">Classes Schedule</h2></div>
+              <span class="trainer-date-label" id="trainerSelectedDate">Today · Dec 21</span>
+            </div>
+            <div id="trainerClasses" class="trainer-class-list" aria-live="polite"></div>
+            <p id="trainerClassMessage" class="sr-only" role="status" aria-live="polite"></p>
+          </section>
+        </section>
+        <section class="trainer-page" data-trainer-panel="roster" id="trainerCheckin" aria-labelledby="trainerRosterTitle" hidden>
+          <section class="trainer-panel trainer-roster-panel">
+            <div class="trainer-panel-heading">
+              <div><p class="trainer-eyebrow">LIVE ATTENDANCE</p><h2 id="trainerRosterTitle">Check-in Roster</h2></div>
+              <span class="trainer-live-dot">LIVE</span>
+            </div>
+            <div id="trainerRosterClassHeader" class="trainer-roster-class-header"></div>
+            <p id="trainerRosterMessage" class="trainer-roster-summary" role="status" aria-live="polite"></p>
+            <div class="trainer-roster-tools">
+              <label class="trainer-search"><svg class="icon small"><use href="#i-user"/></svg><input id="trainerRosterSearch" type="search" placeholder="Search members" aria-label="Search roster members"></label>
+              <div class="trainer-filter-pills" role="group" aria-label="Filter roster">
+                <button type="button" class="active" data-trainer-filter="all" aria-pressed="true">All</button>
+                <button type="button" data-trainer-filter="checked-in" aria-pressed="false">Checked-in</button>
+                <button type="button" data-trainer-filter="attention" aria-pressed="false">Needs Attention</button>
+              </div>
+            </div>
+            <div id="trainerRoster" class="trainer-roster" aria-live="polite"></div>
+          </section>
+        </section>
+        <section class="trainer-page" data-trainer-panel="notes" id="trainerNotes" aria-labelledby="trainerNotesTitle" hidden>
+          <section class="trainer-panel trainer-form-panel" id="trainerFormChecks" aria-labelledby="trainerFormTitle">
+            <div class="trainer-panel-heading">
+              <div><p class="trainer-eyebrow">MOVEMENT REVIEW</p><h2 id="trainerFormTitle">Form Checks</h2></div>
+              <span class="trainer-form-count" id="trainerFormBadge">5 to review</span>
+            </div>
+            <div id="trainerFormCheckList" class="trainer-form-list"></div>
+          </section>
+          <section class="trainer-notes-row" aria-label="Quick notes and recent coaching notes">
+            <article class="trainer-panel trainer-composer">
+              <div class="trainer-panel-heading">
+                <div><p class="trainer-eyebrow">QUICK CAPTURE</p><h2 id="trainerNotesTitle">Coaching Notes</h2></div>
+                <span class="trainer-note-spark">✦</span>
+              </div>
+              <form id="trainerNoteForm">
+                <label class="trainer-field"><span>Member</span><select id="trainerNoteMember" required></select></label>
+                <label class="trainer-field"><span>Focus tag</span><select id="trainerNoteTag"><option>Strength · Squat</option><option>Shoulder Rehab</option><option>Hip Hinge · Form</option><option>Conditioning · HIIT</option><option>Mobility · Core</option></select></label>
+                <label class="trainer-field"><span>Session note</span><textarea id="trainerNoteInput" maxlength="300" rows="3" placeholder="Capture a useful cue or coaching observation…" required></textarea></label>
+                <label class="trainer-followup"><input id="trainerNoteFollowUp" type="checkbox" checked><span>Follow up next class</span></label>
+                <div class="trainer-note-actions"><p id="trainerNoteMessage" role="status" aria-live="polite"></p><button class="btn btn-primary" id="trainerNoteSave" type="submit">Save Note</button></div>
+              </form>
+            </article>
+            <article class="trainer-panel trainer-recent-notes">
+              <div class="trainer-panel-heading">
+                <div><p class="trainer-eyebrow">LATEST UPDATES</p><h2>Recent Coaching Notes</h2></div>
+                <span class="trainer-note-total" id="trainerNoteTotal">3 notes</span>
+              </div>
+              <div id="trainerNoteList" class="trainer-note-list"></div>
+            </article>
+          </section>
+        </section>
+      </section>
+    </div>
+  </main>
+  <main id="adminView" class="admin-view hidden">
+    <div class="admin-shell">
+      <aside class="admin-sidebar">
+        <div class="admin-brand">
+          <div class="brand-wordmark"><span class="brand-mark"><svg class="icon"><use href="#i-pulse"/></svg></span><span>GymCare</span></div>
+          <span class="admin-space-badge">ADMIN SPACE</span>
+        </div>
+        <nav class="admin-nav" aria-label="Admin navigation">
+          <button class="admin-nav-item active" type="button" data-admin-section="dashboard"><svg class="icon"><use href="#i-home"/></svg><span>Dashboard</span></button>
+          <button class="admin-nav-item" type="button" data-admin-section="classes"><svg class="icon"><use href="#i-calendar"/></svg><span>Classes</span></button>
+          <button class="admin-nav-item" type="button" data-admin-section="subscriptions"><svg class="icon"><use href="#i-card"/></svg><span>Subscriptions</span></button>
+          <button class="admin-nav-item" type="button" data-admin-section="clients"><svg class="icon"><use href="#i-user"/></svg><span>Clients</span></button>
+          <button class="admin-nav-item" type="button" data-admin-section="staff"><svg class="icon"><use href="#i-user"/></svg><span>Staff</span></button>
+          <button class="admin-nav-item" type="button" data-admin-section="plans"><svg class="icon"><use href="#i-wallet"/></svg><span>Plans</span></button>
+          <button class="admin-nav-item" type="button" data-admin-section="reports"><svg class="icon"><use href="#i-pulse"/></svg><span>Reports</span></button>
+        </nav>
+        <div class="admin-sidebar-footer">
+          <div class="admin-user"><span class="admin-avatar">GC</span><span><strong id="adminUserName">GymCare Admin</strong><small>Administrator</small></span></div>
+          <button class="admin-logout" type="button" data-action="logout"><svg class="icon"><use href="#i-logout"/></svg><span>Log out</span></button>
+        </div>
+      </aside>
+      <div class="admin-main">
+        <header class="admin-topbar">
+          <div><p class="eyebrow" id="adminBreadcrumb">GymCare Admin / Overview</p><h1 id="adminSectionTitle">Dashboard</h1></div>
+          <button class="btn btn-outline admin-refresh" id="adminRefresh" type="button" data-admin-action="refresh" aria-busy="false"><svg class="icon small admin-refresh-icon"><use href="#i-clock"/></svg><span id="adminRefreshLabel">Refresh</span></button>
+        </header>
+        <div class="admin-content">
+          <p id="adminMessage" class="admin-message" role="status" aria-live="polite"></p>
+          <section id="adminDashboardSection" class="admin-section">
+            <div id="adminKpis" class="admin-kpis" aria-label="Gym summary"></div>
+            <div class="admin-dashboard-grid">
+              <article class="card admin-panel admin-trend-panel">
+                <div class="admin-panel-heading"><div><p class="eyebrow">PERFORMANCE</p><h2>Revenue &amp; bookings</h2></div><label class="sr-only" for="adminChartRange">Chart range</label><select id="adminChartRange" class="admin-select"><option value="7d">7 days</option><option value="30d" selected>30 days</option><option value="90d">90 days</option></select></div>
+                <div id="adminTrendChart" class="admin-trend-chart" role="img" aria-label="Revenue and booking trend"></div>
+                <div class="admin-chart-legend"><span><i class="admin-legend-revenue"></i>Revenue</span><span><i class="admin-legend-bookings"></i>Bookings</span></div>
+              </article>
+              <article class="card admin-panel admin-members-panel">
+                <div class="admin-panel-heading"><div><p class="eyebrow">MEMBERS</p><h2>Membership status</h2></div></div>
+                <div class="admin-donut-wrap"><div id="adminMembersDonut" class="admin-donut" role="img" aria-label="Member status breakdown"></div><div class="admin-donut-center"><strong id="adminMembersTotal">0</strong><span>Members</span></div></div>
+                <div id="adminMembersLegend" class="admin-donut-legend"></div>
+              </article>
+              <article class="card admin-panel admin-events-panel">
+                <div class="admin-panel-heading"><div><p class="eyebrow">UPCOMING EVENTS TODAY</p><h2>Class schedule</h2></div><button class="btn btn-primary admin-compact-btn" type="button" data-admin-action="class-add"><svg class="icon small"><use href="#i-plus"/></svg>Add class</button></div>
+                <div id="adminTodayEvents" class="admin-event-list" aria-live="polite"></div>
+                <button class="admin-text-button" type="button" data-admin-section="classes">View all classes <svg class="icon small"><use href="#i-arrow"/></svg></button>
+              </article>
+              <article class="card admin-panel admin-expiry-panel">
+                <div class="admin-panel-heading"><div><p class="eyebrow">SUBSCRIPTIONS TO EXPIRE</p><h2>Renewal watch</h2></div><button class="admin-text-button" type="button" data-admin-section="plans">Manage plans</button></div>
+                <label class="admin-search"><svg class="icon small"><use href="#i-user"/></svg><input id="adminSubscriptionSearch" type="search" placeholder="Search members or plans" autocomplete="off"></label>
+                <div id="adminDashboardSubscriptions" class="admin-subscription-list" aria-live="polite"></div>
+                <button class="admin-text-button" type="button" data-admin-section="subscriptions">View subscriptions <svg class="icon small"><use href="#i-arrow"/></svg></button>
+              </article>
+            </div>
+          </section>
+          <section id="adminClassesSection" class="admin-section hidden">
+            <div class="admin-section-heading"><div><p class="eyebrow">SCHEDULE MANAGEMENT</p><h2>Classes</h2><p>Keep class details and trainer assignments up to date.</p></div><button class="btn btn-primary" type="button" data-admin-action="class-add"><svg class="icon small"><use href="#i-plus"/></svg>Add class</button></div>
+            <div id="adminClassesList" class="card admin-list-card" aria-live="polite"></div>
+          </section>
+          <section id="adminSubscriptionsSection" class="admin-section hidden">
+            <div class="admin-section-heading"><div><p class="eyebrow">MEMBERSHIP MANAGEMENT</p><h2>Subscriptions</h2><p>Search upcoming renewals and current membership plans.</p></div></div>
+            <label class="admin-search admin-wide-search"><svg class="icon small"><use href="#i-user"/></svg><input id="adminSubscriptionsSearch" type="search" placeholder="Search name, email or plan" autocomplete="off"></label>
+            <div id="adminSubscriptionsList" class="card admin-list-card" aria-live="polite"></div>
+          </section>
+          <section id="adminClientsSection" class="admin-section hidden">
+            <div class="admin-section-heading"><div><p class="eyebrow">MEMBER DIRECTORY</p><h2>Clients</h2><p>Membership status and contact details for GymCare members.</p></div></div>
+            <div id="adminClientsList" class="card admin-list-card" aria-live="polite"></div>
+          </section>
+          <section id="adminStaffSection" class="admin-section hidden">
+            <div class="card admin-staff-toolbar">
+              <label class="admin-search admin-staff-search" for="adminStaffSearch"><svg class="icon small" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg><input id="adminStaffSearch" type="search" placeholder="Search trainer or specialty..." autocomplete="off" aria-label="Search trainer or specialty"></label>
+              <p class="admin-staff-summary" aria-live="polite"><strong id="adminStaffCount">0</strong> active trainers <span>· Click a card to inspect assigned classes</span></p>
+            </div>
+            <div id="adminStaffList" class="admin-staff-grid"></div>
+          </section>
+          <section id="adminPlansSection" class="admin-section hidden">
+            <div class="admin-plans-toolbar">
+              <p>Configure membership tiers, session packs, pricing, and active availability.</p>
+              <button class="btn admin-plan-add-button" type="button" data-admin-action="plan-add"><svg class="icon small"><use href="#i-plus"/></svg>Add Plan</button>
+            </div>
+            <div id="adminPlansList" class="admin-plan-grid" aria-live="polite"></div>
+          </section>
+          <section id="adminReportsSection" class="admin-section hidden">
+            <div class="card admin-report-toolbar">
+              <label class="admin-report-period" for="adminReportRange"><span>Reporting Period</span><select id="adminReportRange" class="admin-select"><option value="30d" selected>Last 30 Days</option><option value="7d">Last 7 Days</option><option value="90d">Last 90 Days</option></select></label>
+              <button class="btn admin-report-print-button" id="adminReportPrintPreview" type="button" data-admin-action="report-print-preview"><svg class="icon small"><use href="#i-card"/></svg>Print-Ready Summary</button>
+            </div>
+            <div id="adminReportKpis" class="admin-report-kpis" aria-label="Performance summary"></div>
+            <div class="admin-report-grid">
+              <article class="card admin-panel admin-attendance-panel">
+                <div class="admin-report-panel-heading"><h2>Attendance by Class Category</h2><p>Average studio capacity utilization</p></div>
+                <div id="adminAttendanceCategories" class="admin-attendance-categories" aria-live="polite"></div>
+              </article>
+              <article class="card admin-panel admin-renewal-panel">
+                <div class="admin-report-panel-heading"><h2>Monthly Renewal Trend</h2><p>Renewed vs lapsed memberships (Jul–Dec 2026)</p></div>
+                <div id="adminReportChart" class="admin-renewal-chart" role="img" aria-label="Monthly renewed and lapsed memberships"></div>
+                <div id="adminRenewalLegend" class="admin-renewal-legend"></div>
+              </article>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+    <div id="adminDialogRoot"></div>
+  </main>
+
+  <div id="appView" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="brand-wordmark"><span class="brand-mark"><svg class="icon"><use href="#i-pulse"/></svg></span><span>GymCare</span></div>
+      <div class="nav-label">Member space</div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" data-page="home"><svg class="icon"><use href="#i-home"/></svg><span>Home</span></button>
+        <button class="nav-item" data-page="classes"><svg class="icon"><use href="#i-calendar"/></svg><span>My Classes</span></button>
+        <button class="nav-item" data-page="membership"><svg class="icon"><use href="#i-card"/></svg><span>My Membership</span></button>
+        <button class="nav-item" data-page="payments"><svg class="icon"><use href="#i-wallet"/></svg><span>My Payments</span></button>
+        <button class="nav-item" data-page="profile"><svg class="icon"><use href="#i-user"/></svg><span>My Profile</span></button>
+        <button class="nav-item" data-page="notifications"><svg class="icon"><use href="#i-bell"/></svg><span>Notifications</span><span class="nav-count" id="navUnread">3</span></button>
+        <button class="nav-item" data-page="settings"><svg class="icon"><use href="#i-settings"/></svg><span>Settings</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <button class="nav-item" data-action="logout"><svg class="icon"><use href="#i-logout"/></svg><span>Log out</span></button>
+        <div class="sidebar-member"><div class="avatar" id="sidebarAvatar">AM</div><div class="member-label"><strong id="sidebarName">Alex Morgan</strong><span>GymCare member</span></div></div>
+      </div>
+    </aside>
+    <main class="main-column">
+      <header class="topbar">
+        <div class="top-title"><strong id="topGreeting">Good morning, Alex</strong><span id="topDate">Your fitness journey, one day at a time.</span></div>
+        <div class="top-actions">
+          <button class="icon-button" aria-label="Open notifications" data-page="notifications"><svg class="icon"><use href="#i-bell"/></svg><span class="dot-count" id="topUnread">3</span></button>
+          <button class="icon-button top-avatar" aria-label="Open profile" data-page="profile"><div class="avatar top-avatar-circle" id="topAvatar">AM</div></button>
+        </div>
+      </header>
+      <div class="cont
+      
+      ent">
+        <section class="page active" id="page-home">
+          <div class="welcome-row"><div><h1 id="welcomeTitle">Good morning, Alex </h1><p>Ready to make today count?</p></div><button class="btn btn-outline" data-page="classes"><svg class="icon small"><use href="#i-calendar"/></svg>Explore classes</button></div>
+          <div id="membershipAlert" class="membership-alert hidden" role="status" aria-live="polite"></div>
+          <div class="home-grid">
+            <article class="card pass-card">
+              <div class="pass-top"><div><div class="eyebrow">YOUR DIGITAL MEMBER PASS</div><h2>GymCare Member</h2><div class="pass-detail" id="memberId">MEMBER ID · GP-2025-0842</div></div><div class="pass-brand"><span class="brand-mark"><svg class="icon small"><use href="#i-pulse"/></svg></span>GYMCARE</div></div>
+              <div class="pass-body"><div><span class="pill pill-success" id="membershipStatus"><span>●</span> Active</span><div class="pass-meta"><div><span>MEMBER</span><strong id="passMemberName">Alex Morgan</strong></div><div><span>EXPIRES</span><strong id="expiryDate">—</strong></div><div><span>REMAINING</span><strong id="daysLeft">— days</strong></div></div></div><div><button id="pass-qr" class="pass-qr" aria-label="Open QR check-in pass" data-action="qr"></button><div class="pass-bottom">Tap to check in</div></div></div>
+            </article>
+            <article class="card quick-card"><h3>Quick shortcuts</h3><div class="quick-grid">
+              <button class="quick-action" data-page="classes"><span class="quick-icon"><svg class="icon small"><use href="#i-plus"/></svg></span>Book a Class</button>
+              <button class="quick-action" data-page="classes"><span class="quick-icon quick-icon-blue"><svg class="icon small"><use href="#i-calendar"/></svg></span>My Classes</button>
+              <button class="quick-action" data-page="payments"><span class="quick-icon quick-icon-warning"><svg class="icon small"><use href="#i-wallet"/></svg></span>Renew / Pay</button>
+              <button class="quick-action" data-action="qr"><span class="quick-icon quick-icon-purple"><svg class="icon small"><use href="#i-qr"/></svg></span>Show QR Pass</button>
+            </div></article>
+          </div>
+          <div class="home-lower">
+            <article class="card session-card"><div class="section-heading"><div><div class="eyebrow">UP NEXT</div><h3>Your next session</h3></div><button class="text-link" data-page="classes">View schedule →</button></div><div class="session-main"><div class="session-date"><strong id="nextSessionDay">18</strong><span id="nextSessionMonth">DEC</span></div><div class="session-info"><strong id="nextSessionTitle">Strength & Conditioning</strong><span id="nextSessionTime">6:30 PM · Studio A · Coach Jamie</span></div></div><button class="btn btn-soft btn-block" data-page="classes">View class details <svg class="icon small"><use href="#i-arrow"/></svg></button></article>
+            <article class="card metrics-card"><div class="eyebrow">YOUR PROGRESS</div><h3>A strong month so far</h3><div class="metric-row"><div class="metric"><span>Classes attended</span><strong id="classesAttended">12</strong></div><div class="metric"><span>Hours active</span><strong id="hoursActive">18.5h</strong></div></div></article>
+          </div>
+          <section class="showcase"><div class="section-heading"><div><div class="eyebrow">STEP INSIDE</div><h2>Gym showcase</h2></div><span class="muted showcase-subtitle">Your space to move, grow and recharge</span></div>
+            <div class="gallery-grid">
+              <div class="gallery-tile">
+                <img class="gallery-photo" src="assets/showcase/showcase-space.jpg" alt="Muscular man curling dumbbells in a warm daylight gym">
+                <div class="gallery-label">A space built for your best</div>
+              </div>
+              <div class="gallery-tile">
+                <img class="gallery-photo" src="assets/showcase/showcase-equipment.jpg" alt="Bright cardio and strength floor with gym equipment">
+                <div class="gallery-label">Equipment for every goal</div>
+              </div>
+              <div class="gallery-tile">
+                <img class="gallery-photo" src="assets/showcase/showcase-together.jpg" alt="Small-group conditioning class with a coach and mats">
+                <div class="gallery-label">Better, together</div>
+              </div>
+              <button class="gallery-tile gallery-card-new" type="button" data-page="classes" aria-label="Explore Morning HIIT Express">
+                <img class="gallery-photo" src="assets/showcase/class-hiit.jpg" alt="HIIT class with battle ropes and kettlebells">
+                <span class="gallery-badge">NEW</span>
+                <span class="gallery-label">Morning HIIT Express</span>
+              </button>
+              <button class="gallery-tile gallery-card-new" type="button" data-page="classes" aria-label="Explore Evening Mobility Flow">
+                <img class="gallery-photo" src="assets/showcase/class-mobility.jpg" alt="Warm studio yoga and mobility stretch class">
+                <span class="gallery-badge">NEW</span>
+                <span class="gallery-label">Evening Mobility Flow</span>
+              </button>
+              <button class="gallery-tile gallery-card-new" type="button" data-page="classes" aria-label="Explore Strength Foundations">
+                <img class="gallery-photo" src="assets/showcase/class-strength.jpg" alt="Coach guiding barbell and rack strength training">
+                <span class="gallery-badge">NEW</span>
+                <span class="gallery-label">Strength Foundations</span>
+              </button>
+            </div>
+          </section>
+        </section>
+
+        <section class="page" id="page-classes">
+          <div class="section-heading"><div><div class="eyebrow">FIND YOUR FLOW</div><h2>My Classes</h2><p>Plan your week, book a spot and keep moving.</p></div><button class="btn btn-primary" id="bookClassJump"><svg class="icon small"><use href="#i-plus"/></svg>Browse classes</button></div>
+          <div class="subnav-tabs"><button class="tab-button active" data-class-tab="calendar">Calendar</button><button class="tab-button" data-class-tab="browse">Browse classes</button><button class="tab-button" data-class-tab="bookings">My bookings</button></div>
+          <div id="calendarTab" class="class-tab-content"><div class="calendar-layout"><article class="card calendar-card"><div class="calendar-toolbar"><h3 id="calendarMonthTitle">December 2026</h3><div class="calendar-controls"><button id="prevMonth" aria-label="Previous month">‹</button><button id="todayMonth">Today</button><button id="nextMonth" aria-label="Next month">›</button></div></div><div id="calendarGrid" class="calendar-grid"></div><div class="calendar-legend"><span class="legend-item"><i class="legend-dot legend-strength"></i>Strength</span><span class="legend-item"><i class="legend-dot legend-yoga"></i>Yoga</span><span class="legend-item"><i class="legend-dot legend-cycle"></i>Cycle</span><span class="legend-item"><i class="legend-dot legend-hiit"></i>HIIT</span></div></article><aside class="card day-panel" id="dayPanel"></aside></div></div>
+          <div id="browseTab" class="class-tab-content hidden"><div class="class-list" id="classList"></div></div>
+          <div id="bookingsTab" class="class-tab-content hidden"><div id="bookingList" class="class-list"></div></div>
+        </section>
+
+        <section class="page" id="page-membership">
+          <div class="section-heading"><div><div class="eyebrow">YOUR MEMBERSHIP</div><h2>My Membership</h2><p>Your plan, your pace. Keep your momentum going.</p></div></div>
+          <div class="membership-grid"><article class="card membership-current"><div class="plan-head"><div><span class="pill pill-success" id="membershipPlanStatus">● ACTIVE PLAN</span><h2>Performance Plus</h2><div class="muted plan-subtitle">Unlimited access · Monthly membership</div></div><div class="plan-price">$49<small> / month</small></div></div><div class="plan-progress"><div class="plan-progress-heading"><span>Membership progress</span><span id="membershipDaysLabel">— days left</span></div><div class="progress"><span id="membershipProgress"></span></div><div class="plan-foot"><span>Started Oct 18, 2026</span><span id="membershipExpiry">Renews —</span></div></div><ul class="plan-features"><li><svg class="icon small"><use href="#i-check"/></svg>Unlimited group classes</li><li><svg class="icon small"><use href="#i-check"/></svg>Full gym access</li><li><svg class="icon small"><use href="#i-check"/></svg>2 guest passes / month</li><li><svg class="icon small"><use href="#i-check"/></svg>Locker & towel service</li></ul><button class="btn btn-primary" data-page="payments">Renew membership <svg class="icon small"><use href="#i-arrow"/></svg></button></article><article class="card plan-options"><h3>Explore other plans</h3><div id="planOptions"></div></article></div>
+        </section>
+
+        <section class="page" id="page-payments">
+          <div class="section-heading"><div><div class="eyebrow">SIMPLE & SECURE</div><h2>My Payments</h2><p>Choose your membership duration and payment method.</p></div></div>
+          <div class="payment-layout"><article class="card payment-card"><h3>Make a payment</h3><div class="eyebrow">SELECT DURATION</div><div class="duration-options" id="durationOptions"></div><div class="payment-summary"><span class="muted">Total due</span><strong id="paymentTotal">$6.00</strong></div><div class="eyebrow">PAYMENT METHOD</div><div class="payment-methods"><button class="method selected" data-method="KHQR"><svg class="icon small"><use href="#i-qr"/></svg>KHQR</button><button class="method" data-method="Card"><svg class="icon small"><use href="#i-card"/></svg>Card</button><button class="method" data-method="Gym Desk"><svg class="icon small"><use href="#i-home"/></svg>Gym Desk</button></div><button class="btn btn-primary btn-block" id="payNow">Continue to payment <svg class="icon small"><use href="#i-arrow"/></svg></button><p class="payment-note">Secure payment · Your membership stays active</p></article><article class="card history-card"><h3>Payment history</h3><div class="table-wrap"><table><thead><tr><th>Transaction</th><th>Date</th><th>Method</th><th>Amount</th><th>Status</th></tr></thead><tbody id="paymentHistory"></tbody></table></div></article></div>
+        </section>
+
+        <section class="page" id="page-profile">
+          <div class="section-heading"><div><div class="eyebrow">MEMBER ACCOUNT</div><h2>My Profile</h2><p>Your details, all in one place.</p></div></div>
+          <article class="card profile-card"><div class="profile-cover"></div><div class="profile-main"><div class="profile-ident"><div class="avatar profile-avatar" id="profileAvatar">AM</div><div><h2 id="profileHeading">Alex Morgan</h2><p>GymCare member · Since October 2026</p></div></div><div class="profile-actions"><label class="btn btn-outline" for="avatarUpload"><svg class="icon small"><use href="#i-upload"/></svg><span id="avatarButtonText">Upload Photo</span></label><input id="avatarUpload" type="file" accept="image/*" class="hidden"><button class="btn btn-danger" data-action="logout">Log out</button></div></div><form class="profile-form" id="profileForm"><div class="eyebrow profile-form-label">PERSONAL INFORMATION</div><div class="form-grid"><div class="field"><label for="profileName">Full Name</label><input id="profileName" name="name" required></div><div class="field"><label for="profileEmail">Email Address</label><input id="profileEmail" name="email" type="email" required></div><div class="field"><label for="profilePhone">Phone Number</label><input id="profilePhone" name="phone" type="tel"></div><div class="field"><label for="profileBirthday">Date of Birth</label><input id="profileBirthday" type="date"></div></div><button class="btn btn-primary" type="submit">Save changes</button></form></article>
+        </section>
+
+        <section class="page" id="page-notifications">
+          <div class="section-heading"><div><div class="eyebrow">STAY IN THE LOOP</div><h2>Notifications</h2><p>Updates and reminders from your GymCare team.</p></div><button class="btn btn-outline" id="markAllRead">Mark all as read</button></div>
+          <div id="notificationList" class="notification-list"></div>
+        </section>
+
+        <section class="page" id="page-settings">
+          <div class="section-heading"><div><div class="eyebrow">MAKE IT YOURS</div><h2>Settings</h2><p>Manage your app preferences and member experience.</p></div></div>
+          <div class="settings-grid"><article class="card settings-card"><h3>Notifications</h3><p>Choose how GymCare keeps in touch.</p><div class="setting-row"><div><strong>Class reminders</strong><span>Get a nudge before your class</span></div><input class="switch" type="checkbox" data-setting="classReminders" checked aria-label="Class reminders"></div><div class="setting-row"><div><strong>Membership updates</strong><span>Renewal dates and payment notices</span></div><input class="switch" type="checkbox" data-setting="membershipUpdates" checked aria-label="Membership updates"></div><div class="setting-row"><div><strong>Gym news & offers</strong><span>Events, tips and member perks</span></div><input class="switch" type="checkbox" data-setting="gymNews" aria-label="Gym news and offers"></div></article><article class="card settings-card"><h3>App preferences</h3><p>Your display and member data.</p><div class="setting-row"><div><strong>Language</strong><span>App display language</span></div><select id="languageSelect" class="form-control settings-select"><option>English</option></select></div><div class="setting-row"><div><strong>Reset demo data</strong><span>Restore the sample member experience</span></div><button class="btn btn-outline settings-action" id="resetDemo">Reset</button></div><div class="setting-row"><div><strong>Sign out</strong><span>Return to the sign-in screen</span></div><button class="btn btn-danger settings-action" data-action="logout">Log out</button></div></article></div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div id="modalRoot"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <svg aria-hidden="true" class="icon-sprite">
+    <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H5a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3"/><path d="M2 7h18v5h-5a2 2 0 0 0 0 4h5"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1a1.8 1.8 0 1 1-2.5 2.5l-.1-.1a1.8 1.8 0 0 0-3 .9v.3a1.8 1.8 0 1 1-3.6 0v-.2a1.8 1.8 0 0 0-3-.9l-.2.1a1.8 1.8 0 1 1-2.5-2.5l.2-.1a1.8 1.8 0 0 0-.9-3H3.7a1.8 1.8 0 1 1 0-3.6h.2a1.8 1.8 0 0 0 .9-3l-.2-.2a1.8 1.8 0 1 1 2.5-2.5l.2.2a1.8 1.8 0 0 0 3-.9v-.2a1.8 1.8 0 1 1 3.6 0v.2a1.8 1.8 0 0 0 3 .9l.1-.2a1.8 1.8 0 1 1 2.5 2.5l-.1.2a1.8 1.8 0 0 0 .9 3h.2a1.8 1.8 0 1 1 0 3.6h-.2a1.8 1.8 0 0 0-.9 2.9z"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 17l5-5-5-5M15 12H3"/><path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v2m-3 4h4m-4-3v3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M4 20h16"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-dumbbell" viewBox="0 0 24 24"><path d="M6 9v6m12-6v6M3 10v4m18-4v4M6 12h12"/></symbol>
+  </svg>
+
+</body>
+</html>
